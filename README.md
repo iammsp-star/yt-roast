@@ -2,6 +2,8 @@
 
 > **Your YouTube history, analyzed by AI and roasted mercilessly.**
 
+🌐 **Live Website**: [https://yt-roast.vercel.app](https://yt-roast.vercel.app)
+
 TubeRoast connects with your YouTube account, inspects your viewing habits, and uses Google Gemini to generate ruthless roasts, a "Brain Rot Score", and analysis of your red flags.
 
 ---
