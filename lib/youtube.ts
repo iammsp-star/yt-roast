@@ -6,11 +6,14 @@ async function ytGet(
   params: Record<string, string> = {},
 ) {
   const url = new URL(`${YT}${path}`);
-  url.searchParams.set("access_token", accessToken);
   Object.entries(params).forEach(([k, v]) =>
     url.searchParams.set(k, v),
   );
-  const res = await fetch(url.toString(), { cache: "no-store" });
+  // Send the token as a header: URLs can end up in logs and error reports
+  const res = await fetch(url.toString(), {
+    cache: "no-store",
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
   if (!res.ok) {
     throw new Error(`YouTube API error: ${res.status}`);
   }
